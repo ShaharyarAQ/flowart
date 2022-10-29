@@ -1,0 +1,31 @@
+<app-homenav></app-homenav>
+<br>
+<br>
+<form (ngSubmit)="onSubmit(f.value)" #f="ngForm"> 
+    <div class="form-group">
+        <input type="text" class="form-control form-control-sm" id="firstname" aria-describedby="firstname"
+            placeholder="Enter Username" 
+            ngModel 
+            name="Username">
+    </div>
+    <br>
+    <div class="form-group">
+        <input type="email" class="form-control form-control-sm" aria-describedby="emailHelp"
+            placeholder="Enter Email"
+            ngModel
+            name="Email">
+    </div>
+    <div class="form-group">
+        <br>
+        <input type="password" class="form-control form-control-sm" placeholder="Create a Password">
+    </div>
+    <div class="form-group">
+        <br>
+        <input type="password" class="form-control form-control-sm" placeholder="Confirm Password"
+        ngModel
+        name="Password">
+    </div>
+    <br>
+    <button type="submit" class="btn btn-secondary">Create User</button>
+</form>
+<app-footer></app-footer>
