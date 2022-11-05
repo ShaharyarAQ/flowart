@@ -31,6 +31,10 @@ export class CanvasComponent implements OnInit, AfterContentInit, OnDestroy {
     });
   }
 
+  public export(){
+    const a = this.bpmnJS.saveXML().then((e: any) => console.log(e.xml));
+  }
+
   ngOnInit(): void {
     this.importDiagram(defaultDiagram);
   }
