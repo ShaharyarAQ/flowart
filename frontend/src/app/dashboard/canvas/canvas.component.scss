@@ -1,3 +1,11 @@
-*{
-    background-color: azure;
+.canvas {
+    width: 100%;
+    padding: 20px;
+}
+
+.diagram-container {
+    margin: auto;
+    height: 700px;
+    width: 1000px;
+    border: 1px solid black;
 }
