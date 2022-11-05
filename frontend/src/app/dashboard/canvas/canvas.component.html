@@ -1,3 +1,6 @@
-<div class="container">
-    <h1>CANVAS</h1>
-</div>
+<div #ref class="diagram-container" bp ></div>
+
+<div class="import-error" *ngIf="importError">
+    <strong>Failed to render diagram: </strong>
+    {{ importError.message }}
+  </div>
