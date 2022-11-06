@@ -1,21 +1,56 @@
 <app-homenav></app-homenav>
-<div class="container">
-    <img [src]="alloneplace" width="300px" height="300px">
-    <p>All At One Place</p>
+<br>
+<div class="col-lg-6 col-md-8 mx-auto">
+    <p class="lead">FlowArt is single page web application that helps you keep your business in one place. It
+        provides a user friendly and interactive enviorment that makes it fun to use.
+        <br><br>Some of the features provided:
+    </p>
 </div>
-<hr color="white">
+<br>
 <div class="container">
-    <p>Drag and Drop Capability</p>
-    <img [src]="dragdrop" width="300px" height="300px">
-</div>
-<hr color="white">
-<div class="container">
-    <img [src]="Password" width="300px" height="300px">
-    <p>Portable Designs</p>
-</div>
-<hr color="white">
-<div class="container">
-    <p>Password Protected User Accounts</p>
-    <img [src]="portable" width="300px" height="300px">
-</div>
+    <div class="row mb-2">
+      <div class="col-md-6">
+        <div class="card flex-md-row mb-4 h-md-250">
+          <div class="card-body d-flex flex-column align-items-start">
+            <strong class="d-inline-block mb-2 text-success">All in one Place</strong>
+            <p class="card-text mb-auto">Allows you to make different kinds of diagrams using a single platform</p>
+          </div>
+          <img class="card-img-right flex-auto d-none d-md-block" data-src="holder.js/200x250?theme=thumb" alt="Thumbnail [200x250]" style="width: 200px; height: 250px;" [src]="alloneplace" data-holder-rendered="true">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card flex-md-row mb-4 h-md-250">
+          <div class="card-body d-flex flex-column align-items-start">
+            <strong class="d-inline-block mb-2 text-success">Drag and Drop</strong>
+            <p class="card-text mb-auto">Drag and drop capability which is easy and fun to use</p>
+          </div>
+          <img class="card-img-right flex-auto d-none d-md-block" data-src="holder.js/200x250?theme=thumb" alt="Thumbnail [200x250]" [src]="dragdrop" data-holder-rendered="true" style="width: 200px; height: 250px;">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="row mb-2">
+      <div class="col-md-6">
+        <div class="card flex-md-row mb-4 h-md-250">
+          <div class="card-body d-flex flex-column align-items-start">
+            <strong class="d-inline-block mb-2 text-success">Portable</strong>
+            <p class="card-text mb-auto">Designs you make are portable</p>
+          </div>
+          <img class="card-img-right flex-auto d-none d-md-block" data-src="holder.js/200x250?theme=thumb" alt="Thumbnail [200x250]" style="width: 200px; height: 250px;" [src]="Password" data-holder-rendered="true">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card flex-md-row mb-4 h-md-250">
+          <div class="card-body d-flex flex-column align-items-start">
+            <strong class="d-inline-block mb-2 text-success">Secured User Accounts</strong>
+            <p class="card-text mb-auto">Protect your accounts with a secure password and access your saved designs whenver you want.</p>
+          </div>
+          <img class="card-img-right flex-auto d-none d-md-block" data-src="holder.js/200x250?theme=thumb" alt="Thumbnail [200x250]" [src]="portable" data-holder-rendered="true" style="width: 200px; height: 250px;">
+        </div>
+      </div>
+    </div>
+  </div>
+  <br>
+  <br>
 <app-footer></app-footer>

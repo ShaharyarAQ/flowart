@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
-const Controller = require('./controllers/getController');
+const postController = require('./controllers/postController');
 const app = express();
 const port = 3000;
 
@@ -26,8 +26,8 @@ app.use((req, res, next) => {
   next();
 });
 
-app.post('/createUser', Controller.createUser);
-
+app.post('/createUser', postController.createUser);
+app.post('/loginUser', postController.loginUser);
 
 app.listen(port, () => {
   console.log(`Example app is listening on port ${port}`);

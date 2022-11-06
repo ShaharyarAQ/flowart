@@ -12,16 +12,13 @@ export class SignupformComponent {
 
   constructor(private http:HttpClient, private router: Router){}
 
-  URL = 'http://localhost:3000/createUser';
+  // URL = 'http://localhost:3000/createUser';
 
-  // onSubmit(form: NgForm){
-  //   console.log(form);
-  // }
 
   onSubmit(form: any){
     console.log(form);
-    this.http.post(this.URL, form).subscribe((form) => {
-      console.log('success');
+    this.http.post('http://localhost:3000/createUser', form.value).subscribe((form: any) => {
+      console.log(form);
     });
     this.router.navigate(["login"]);
   }

@@ -1,31 +1,30 @@
 <app-homenav></app-homenav>
 <br>
 <br>
-<form (ngSubmit)="onSubmit(f.value)" #f="ngForm"> 
+
+<form (ngSubmit)="onSubmit(f)" #f="ngForm">
     <div class="form-group">
         <input type="text" class="form-control form-control-sm" id="firstname" aria-describedby="firstname"
-            placeholder="Enter Username" 
-            ngModel 
-            name="Username">
+            placeholder="Enter Username" ngModel name="username" required>
     </div>
     <br>
     <div class="form-group">
-        <input type="email" class="form-control form-control-sm" aria-describedby="emailHelp"
-            placeholder="Enter Email"
-            ngModel
-            name="Email">
+        <input type="email" class="form-control form-control-sm" aria-describedby="emailHelp" placeholder="Enter Email"
+            ngModel name="email" required email #email="ngModel">
+        <span class="help-block" *ngIf="!email.valid && email.touched"><br>Please enter a valid email!</span>
     </div>
     <div class="form-group">
         <br>
-        <input type="password" class="form-control form-control-sm" placeholder="Create a Password">
-    </div>
-    <div class="form-group">
-        <br>
-        <input type="password" class="form-control form-control-sm" placeholder="Confirm Password"
-        ngModel
-        name="Password">
+        <input type="password" class="form-control form-control-sm" placeholder="Create a Password" ngModel
+            name="password" required minlength="8" #pass="ngModel">
+        <span class="help-block" *ngIf="!pass.valid && pass.touched"><br>Password should have at least 8
+            characters</span>
+
     </div>
     <br>
-    <button type="submit" class="btn btn-secondary">Create User</button>
+    <button type="submit" class="btn btn-secondary text-center" [disabled]="!f.valid">Create User</button>
 </form>
+
+
+
 <app-footer></app-footer>

@@ -3,13 +3,11 @@ import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Draggable } from  '@syncfusion/ej2-base';
 
 import { AppComponent } from './app.component';
 import { RouteService } from './services/routes.service';
 import { HomeComponent } from './home/home.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import {MatButtonModule} from '@angular/material/button';
 import { LoginformComponent } from './home/loginform/loginform.component';
 import { SignupformComponent } from './home/signupform/signupform.component';
 import { HomenavComponent } from './home/homenav/homenav.component';
@@ -52,7 +50,6 @@ const appRoutes: Routes = [
     FormsModule,
     RouterModule.forRoot(appRoutes),
     BrowserAnimationsModule,
-    MatButtonModule
   ],
   providers: [RouteService],
   bootstrap: [AppComponent]
