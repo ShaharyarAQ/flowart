@@ -1,0 +1,17 @@
+<div class="container">
+    <div>
+        <button (click)="export()">Export </button>
+        <br><br>
+        <input type="file" (change)="import($event)"/>
+        
+    </div>
+    <div>
+        <div class="canvas">
+            <div #ref class="diagram-container" bp></div>
+        </div>
+        <div class="import-error" *ngIf="importError">
+            <strong>Failed to render diagram: </strong>
+            {{ importError.message }}
+        </div>
+    </div>
+</div>

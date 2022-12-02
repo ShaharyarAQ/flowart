@@ -7,9 +7,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class DashboardNavbarComponent implements OnInit {
 
+  username:string = '';
   constructor() { }
 
   ngOnInit(): void {
+    this.username = localStorage.getItem("username") || '';
   }
 
 }

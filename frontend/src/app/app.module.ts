@@ -3,6 +3,9 @@ import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import {MatDialogModule} from '@angular/material/dialog';
+import {MatSnackBarModule} from '@angular/material/snack-bar';
+
 
 import { AppComponent } from './app.component';
 import { RouteService } from './services/routes.service';
@@ -14,9 +17,15 @@ import { HomenavComponent } from './home/homenav/homenav.component';
 import { AboutComponent } from './home/about/about.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { FooterComponent } from './home/footer/footer.component';
-import { SidenavComponent } from './dashboard/sidenav/sidenav.component';
 import { DashboardNavbarComponent } from './dashboard/dashboard-navbar/dashboard-navbar.component';
-import { CanvasComponent } from './dashboard/canvas/canvas.component';
+import { DrawingboardComponent } from './dashboard/drawingboard/drawingboard.component';
+import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
+import { AdminNavbarComponent } from './admin-dashboard/admin-navbar/admin-navbar.component';
+import { AddComponent } from './admin-dashboard/add/add.component';
+import { RemoveComponent } from './admin-dashboard/remove/remove.component';
+import { DesignsComponent } from './dashboard/designs/designs.component';
+import { AdminSettingsComponent } from './admin-dashboard/admin-settings/admin-settings.component';
+import { UserSettingsComponent } from './dashboard/user-settings/user-settings.component';
 
 
 const appRoutes: Routes = [
@@ -25,7 +34,13 @@ const appRoutes: Routes = [
   {path: 'about', component: AboutComponent},
   {path: 'login', component: LoginformComponent},
   {path: 'signup', component: SignupformComponent},
+
+  //User Routes
   {path: 'dashboard', component: DashboardComponent},
+  {path: 'designs', component: DesignsComponent},
+
+  //Admin Routes
+  {path: 'admin', component: AdminDashboardComponent},
 ];
 
             
@@ -40,9 +55,15 @@ const appRoutes: Routes = [
     AboutComponent,
     DashboardComponent,
     FooterComponent,
-    SidenavComponent,
     DashboardNavbarComponent,
-    CanvasComponent,
+    DrawingboardComponent,
+    AdminDashboardComponent,
+    AdminNavbarComponent,
+    AddComponent,
+    RemoveComponent,
+    DesignsComponent,
+    AdminSettingsComponent,
+    UserSettingsComponent,
     ],
   imports: [
     BrowserModule,
@@ -50,6 +71,8 @@ const appRoutes: Routes = [
     FormsModule,
     RouterModule.forRoot(appRoutes),
     BrowserAnimationsModule,
+    MatDialogModule,
+    MatSnackBarModule
   ],
   providers: [RouteService],
   bootstrap: [AppComponent]

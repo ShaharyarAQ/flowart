@@ -1,0 +1,27 @@
+<app-admin-navbar></app-admin-navbar>
+
+<br>
+<div class="container">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>User ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let user of allUsers; let i = index">
+                <td>{{i+1}}</td>
+                <td>{{user.Username}}</td>
+                <td>{{user.EmailAddress}}</td>
+                <td>{{user._id}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+
+

@@ -12,9 +12,6 @@ export class SignupformComponent {
 
   constructor(private http:HttpClient, private router: Router){}
 
-  // URL = 'http://localhost:3000/createUser';
-
-
   onSubmit(form: any){
     console.log(form);
     this.http.post('http://localhost:3000/createUser', form.value).subscribe((form: any) => {

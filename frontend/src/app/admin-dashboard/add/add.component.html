@@ -1,0 +1,22 @@
+<h2>Create a new User</h2>
+<p>The Password should have at least 8 characters</p>
+<form (ngSubmit)="onSubmit(f)" #f="ngForm">
+    <div class="form-group">
+        <input type="text" class="form-control" id="username" aria-describedby="emailHelp" placeholder="Username"
+        ngModel name="username" required>
+      </div>
+      <br>
+    <div class="form-group">
+      <input type="email" class="form-control" id="email" aria-describedby="emailHelp" placeholder="Email Address"
+      ngModel name="email" required email #email="ngModel">
+      <span class="help-block" *ngIf="!email.valid && email.touched"><br>Invalid email!</span>
+    </div>
+    <br>
+    <div class="form-group">
+      <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Create a Password"
+      ngModel name="password" required minlength="8" #pass="ngModel">
+      <span class="help-block" *ngIf="!pass.valid && pass.touched"><br>Invalid Password!</span>
+    </div>
+    <br>
+    <button type="submit" class="btn btn-secondary" [disabled]="!f.valid">Create User</button>
+  </form>
