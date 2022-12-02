@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { from, Observable } from 'rxjs';
+import { ApiService } from 'src/services/api.service';
 import { defaultDiagram } from './xml/diagram'
 
 const BpmnJS = require('bpmn-js/dist/bpmn-modeler.production.min.js');
@@ -26,7 +27,7 @@ export class DrawingboardComponent implements OnInit, AfterContentInit, OnDestro
   @ViewChild('ref', { static: true }) private el!: ElementRef;
   downloadJsonHref: any;
 
-  constructor(private sanitizer: DomSanitizer) {
+  constructor(private apiService: ApiService) {
     this.bpmnJS = new BpmnJS();
     this.bpmnJS.on('import.done', (error: any) => {
       if (!error) this.bpmnJS.get('canvas').zoom('fit-viewport');
@@ -45,6 +46,15 @@ export class DrawingboardComponent implements OnInit, AfterContentInit, OnDestro
         console.log("Invalid File!")
       }
     } 
+  }
+
+  public async save(){
+    const designData = await this.bpmnJS.saveXML().then((e: any) => e);
+    const data = this.apiService.saveDesign({
+      xml: designData.xml,
+      name: "random",
+    })
+    // TODO: Error Handling
   }
 
   public async export(){

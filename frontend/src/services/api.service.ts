@@ -1,0 +1,24 @@
+import { HttpClient, HttpHeaders } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { environment } from "src/environments/environment";
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ApiService {
+  constructor(private http: HttpClient) { }
+
+  async login(data: any) {
+    return this.http.post(`${environment.apiUrl}/loginUser`, data).toPromise();
+  }
+
+  async signup(data: any) {
+    return this.http.post(`${environment.apiUrl}/createUser`, data).toPromise();
+  }
+
+  async saveDesign(data: any) {
+    const token: any = localStorage.getItem('token');
+    const headers = new HttpHeaders().set('token', token).set('Access-Control-Allow-Origin', '*');
+    return this.http.post(`${environment.apiUrl}/createDesign`, data, { headers }).toPromise();
+  }
+}

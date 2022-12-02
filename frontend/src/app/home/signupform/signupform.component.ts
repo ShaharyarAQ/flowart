@@ -1,7 +1,6 @@
-import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
-import { NgForm} from '@angular/forms';
 import { Router } from '@angular/router';
+import { ApiService } from 'src/services/api.service';
 
 @Component({
   selector: 'app-signupform',
@@ -10,13 +9,14 @@ import { Router } from '@angular/router';
 })
 export class SignupformComponent {
 
-  constructor(private http:HttpClient, private router: Router){}
+  constructor(
+    private router: Router,
+    private apiService: ApiService,
+  ) { }
 
-  onSubmit(form: any){
-    console.log(form);
-    this.http.post('http://localhost:3000/createUser', form.value).subscribe((form: any) => {
-      console.log(form);
-    });
+  async onSubmit(form: any) {
+    const data = await this.apiService.signup(form.value);
+    // TODO: error handling
     this.router.navigate(["login"]);
   }
 }

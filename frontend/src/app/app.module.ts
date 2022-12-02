@@ -3,12 +3,9 @@ import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import {MatDialogModule} from '@angular/material/dialog';
-import {MatSnackBarModule} from '@angular/material/snack-bar';
-
-
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatSnackBarModule, MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 import { AppComponent } from './app.component';
-import { RouteService } from './services/routes.service';
 import { HomeComponent } from './home/home.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { LoginformComponent } from './home/loginform/loginform.component';
@@ -26,24 +23,25 @@ import { RemoveComponent } from './admin-dashboard/remove/remove.component';
 import { DesignsComponent } from './dashboard/designs/designs.component';
 import { AdminSettingsComponent } from './admin-dashboard/admin-settings/admin-settings.component';
 import { UserSettingsComponent } from './dashboard/user-settings/user-settings.component';
+import { ApiService } from 'src/services/api.service';
 
 
 const appRoutes: Routes = [
-  {path: '', redirectTo:'homepage', pathMatch: 'full'},
-  {path: 'homepage', component: HomeComponent},
-  {path: 'about', component: AboutComponent},
-  {path: 'login', component: LoginformComponent},
-  {path: 'signup', component: SignupformComponent},
+  { path: '', redirectTo: 'homepage', pathMatch: 'full' },
+  { path: 'homepage', component: HomeComponent },
+  { path: 'about', component: AboutComponent },
+  { path: 'login', component: LoginformComponent },
+  { path: 'signup', component: SignupformComponent },
 
   //User Routes
-  {path: 'dashboard', component: DashboardComponent},
-  {path: 'designs', component: DesignsComponent},
+  { path: 'dashboard', component: DashboardComponent },
+  { path: 'designs', component: DesignsComponent },
 
   //Admin Routes
-  {path: 'admin', component: AdminDashboardComponent},
+  { path: 'admin', component: AdminDashboardComponent },
 ];
 
-            
+
 
 @NgModule({
   declarations: [
@@ -64,7 +62,7 @@ const appRoutes: Routes = [
     DesignsComponent,
     AdminSettingsComponent,
     UserSettingsComponent,
-    ],
+  ],
   imports: [
     BrowserModule,
     HttpClientModule,
@@ -74,7 +72,10 @@ const appRoutes: Routes = [
     MatDialogModule,
     MatSnackBarModule
   ],
-  providers: [RouteService],
+  providers: [
+    ApiService,
+    { provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: { duration: 2500 } },
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

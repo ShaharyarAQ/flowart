@@ -1,12 +1,14 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
-const postController = require('./controllers/postController');
-const userController = require('./controllers/users');
+const users = require('./controllers/users');
+const designs = require('./controllers/designs');
+const { validateSession } = require('./middlewares/session');
 const app = express();
 const port = 3000;
 
-mongoose.connect("mongodb://localhost:27017/FlowArt",{
+// Connection with DB
+mongoose.connect("mongodb://localhost:27017/flowart",{
   useNewURLParser: true,
   useUnifiedTopology:true
 },(err)=>{
@@ -18,21 +20,27 @@ mongoose.connect("mongodb://localhost:27017/FlowArt",{
   }
 });
 
+// Body parser to accept JSON data
 app.use(bodyParser.json());
 
+// Allow CORS
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'OPTIONS, GET, POST, PUT, PATCH, DELETE');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Methods', '*');
+  res.setHeader('Access-Control-Allow-Headers', '*');
   next();
 });
 
-app.post('/createUser', postController.createUser);
-app.post('/loginUser', postController.loginUser);
-app.post('/deleteUser', postController.deleteUser);
+// Routes - Users
+app.get('/getUsers', users.getUsers )
+app.post('/createUser', users.createUser);
+app.post('/loginUser', users.loginUser);
+app.post('/deleteUser', users.deleteUser);
 
-app.get('/getUsers', userController.getUsers )
+// Routes - Designs
+app.post('/createDesign', validateSession, designs.createDesign);
 
+// Start server
 app.listen(port, () => {
   console.log(`Example app is listening on port ${port}`);
 })
