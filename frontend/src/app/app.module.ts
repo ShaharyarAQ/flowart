@@ -74,7 +74,14 @@ const appRoutes: Routes = [
   ],
   providers: [
     ApiService,
-    { provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: { duration: 2500 } },
+    {
+      provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: {
+        duration: 2500, 
+        verticalPosition: 'top',
+        horizontalPosition: 'center',
+        panelClass: ["snackbar"],
+      }
+    },
   ],
   bootstrap: [AppComponent]
 })

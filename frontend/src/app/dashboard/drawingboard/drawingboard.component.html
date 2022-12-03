@@ -1,12 +1,14 @@
 <div class="container">
-    <div>
-        <p>{{designName}}</p>
-        <button (click)="save()">Save </button>
-        <button (click)="export()">Export </button>
-        <br><br>
-        <input type="file" (change)="import($event)"/>
-        
+    <div class="row">
+        <div class="col-md-12 text-right">
+            <p>{{designName}}</p>
+            <button (click)="save()">Save </button>
+            <button (click)="export()">Export </button>
+            <input type="file" (change)="import($event)" />
+
+        </div>
     </div>
+
     <div>
         <div class="canvas">
             <div #ref class="diagram-container" bp></div>

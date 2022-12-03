@@ -1,30 +1,33 @@
 <app-dashboard-navbar></app-dashboard-navbar>
-
-
-
 <div class="container">
-    <button (click)="newDesign()">New Design</button>
+    <button class="btn btn-primary" (click)="newDesign()">New Design</button>
     <hr>
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>No.</th>
-                <th>Design Name</th>
-                <th>Created At</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr *ngFor="let design of allDesigns; let i = index">
-                <td>{{i+1}}</td>
-                <td>{{design.name}}</td>
-                <td>{{design.createdAt | date:'medium'}}</td>
-                <td>
-                    <button (click)="openDesign(design.designId)">Open</button>
-                    <button (click)="deleteDesign(design.designId)">Delete</button>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <div *ngIf="allDesigns.length == 0">
+        <p>Please <b><a (click)="newDesign()">click here</a></b> to create a new design.</p>
+    </div>
+    <div *ngIf="allDesigns.length > 0">
+        <table class="table">
 
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Design Name</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let design of allDesigns; let i = index">
+                    <td>{{i+1}}</td>
+                    <td>{{design.name}}</td>
+                    <td>{{design.createdAt | date:'medium'}}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm" (click)="openDesign(design.designId)">Open</button> &nbsp;
+                        <button class="btn btn-danger btn-sm" (click)="deleteDesign(design.designId)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
+<app-footer></app-footer>
