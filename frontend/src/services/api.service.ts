@@ -27,4 +27,22 @@ export class ApiService {
     const headers = new HttpHeaders().set('token', token);
     return this.http.get(`${environment.apiUrl}/getAllDesigns`, { headers }).toPromise();
   }
+
+  async deleteDesign(data: any) {
+    const token: any = localStorage.getItem('token');
+    const headers = new HttpHeaders().set('token', token);
+    return this.http.post(`${environment.apiUrl}/deleteDesign`, data, { headers }).toPromise();
+  }
+
+  async getDesign(data: any) {
+    const token: any = localStorage.getItem('token');
+    const headers = new HttpHeaders().set('token', token);
+    return this.http.post(`${environment.apiUrl}/getDesign`, data, { headers }).toPromise();
+  }
+
+  async updateDesign(data: any){
+    const token: any = localStorage.getItem('token');
+    const headers = new HttpHeaders().set('token', token);
+    return this.http.post(`${environment.apiUrl}/updateDesign`, data, { headers }).toPromise();
+  }
 }

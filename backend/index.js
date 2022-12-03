@@ -38,9 +38,11 @@ app.post('/loginUser', users.loginUser);
 app.post('/deleteUser', users.deleteUser);
 
 // Routes - Designs
-app.post('/createDesign', validateSession, designs.createDesign);
 app.get('/getAllDesigns', validateSession, designs.getAllDesigns);
-app.get('/deleteDesign', validateSession, designs.deleteDesign);
+app.post('/createDesign', validateSession, designs.createDesign);
+app.post('/deleteDesign', validateSession, designs.deleteDesign);
+app.post('/getDesign', validateSession, designs.getDesign);
+app.post('/updateDesign', validateSession, designs.updateDesign);
 
 
 // Start server

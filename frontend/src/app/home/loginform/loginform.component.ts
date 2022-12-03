@@ -32,12 +32,11 @@ export class LoginformComponent {
     else {
       const response: any = await this.apiService.login(form.value);
       if (response.token) {
-        console.log(response);
         localStorage.setItem("token", response.token);
         localStorage.setItem("username", response.username);
         localStorage.setItem("userId", response.userId);
         this.snackBar.open('Logged In Successfully');
-        this.router.navigate(['/dashboard']);
+        this.router.navigate(['/designs']);
       } else {
         localStorage.clear();
       }

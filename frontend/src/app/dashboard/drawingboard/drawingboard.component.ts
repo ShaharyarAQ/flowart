@@ -2,15 +2,14 @@ import {
   AfterContentInit,
   Component,
   ElementRef,
-  Input,
   OnDestroy,
   ViewChild,
   OnInit
 } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ActivatedRoute, Router } from '@angular/router';
 import { from, Observable } from 'rxjs';
 import { ApiService } from 'src/services/api.service';
-import { defaultDiagram } from './xml/diagram'
 
 const BpmnJS = require('bpmn-js/dist/bpmn-modeler.production.min.js');
 
@@ -27,40 +26,54 @@ export class DrawingboardComponent implements OnInit, AfterContentInit, OnDestro
   @ViewChild('ref', { static: true }) private el!: ElementRef;
   downloadJsonHref: any;
 
-  constructor(private apiService: ApiService) {
+  designId!: String;
+  designName!: String;
+
+  constructor(
+    private apiService: ApiService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private snackBar: MatSnackBar,
+  ) {
+    // Initialize BPMN
     this.bpmnJS = new BpmnJS();
     this.bpmnJS.on('import.done', (error: any) => {
       if (!error) this.bpmnJS.get('canvas').zoom('fit-viewport');
     });
   }
 
-  public async import(event: any){
+  public async import(event: any) {
     const file = event.target.files[0];
     const reader = new FileReader();
     reader.readAsText(file);
     reader.onload = () => {
       const fileData: any = JSON.parse(reader.result?.toString() || '{}');
-      if(fileData?.xml){
+      if (fileData?.xml) {
         this.importDiagram(fileData.xml);
-      } else{
+      } else {
         console.log("Invalid File!")
       }
-    } 
+    }
   }
 
-  public async save(){
+  public async save() {
     const designData = await this.bpmnJS.saveXML().then((e: any) => e);
-    const data = this.apiService.saveDesign({
+    const data:any = await this.apiService.updateDesign({
       xml: designData.xml,
-      name: "random",
+      name: this.designName,
+      designId: this.designId,
     })
-    // TODO: Error Handling
+    if(data.status === "Updated"){
+      this.snackBar.open("Design saved");
+    } else {
+      this.snackBar.open("Unable to save design")
+    }
   }
 
-  public async export(){
+  public async export() {
     const xml = await this.bpmnJS.saveXML().then((e: any) => e);
     const json = JSON.stringify({ ...xml, date: new Date().toISOString() })
-    
+
     const blob = new Blob([json], { type: 'text/json' });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -68,8 +81,26 @@ export class DrawingboardComponent implements OnInit, AfterContentInit, OnDestro
     a.click();
   }
 
-  ngOnInit(): void {
-    this.importDiagram(defaultDiagram);
+  async ngOnInit() {
+    // Get Design ID
+    this.route.queryParams
+      .subscribe(async params => {
+        if (!params['designId']) {
+          this.snackBar.open("Design not found");
+          this.router.navigate(['/designs']);
+        } else {
+          this.designId = params['designId'];
+          console.log(this.designId);
+          const design: any = await this.apiService.getDesign({ designId: this.designId });
+
+          if (!design.xml) {
+            this.snackBar.open("Design not found");
+            this.router.navigate(['/designs']);
+          }
+          this.designName = design.name;
+          this.importDiagram(design.xml);
+        }
+      });
   }
 
   ngAfterContentInit(): void {
@@ -77,6 +108,7 @@ export class DrawingboardComponent implements OnInit, AfterContentInit, OnDestro
   }
 
   ngOnDestroy(): void {
+    this.designName = '';
     this.bpmnJS.destroy();
   }
 

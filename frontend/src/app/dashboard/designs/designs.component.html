@@ -1,20 +1,28 @@
 <app-dashboard-navbar></app-dashboard-navbar>
+
+
+
 <div class="container">
+    <button (click)="newDesign()">New Design</button>
+    <hr>
     <table class="table table-bordered">
         <thead>
             <tr>
                 <th>No.</th>
                 <th>Design Name</th>
-                <th>Design ID</th>
                 <th>Created At</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
             <tr *ngFor="let design of allDesigns; let i = index">
                 <td>{{i+1}}</td>
                 <td>{{design.name}}</td>
-                <td>{{design.designId}}</td>
-                <td>{{design.createtAt}}</td>
+                <td>{{design.createdAt | date:'medium'}}</td>
+                <td>
+                    <button (click)="openDesign(design.designId)">Open</button>
+                    <button (click)="deleteDesign(design.designId)">Delete</button>
+                </td>
             </tr>
         </tbody>
     </table>
