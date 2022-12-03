@@ -1,5 +1,4 @@
-
-h1{
+h1 {
     // background-color: white;
     opacity: 0.9;
     font-weight: bolder;
@@ -8,8 +7,16 @@ h1{
     margin: auto;
 }
 
-.title{
+.title {
     padding-top: 30px;
+    padding-bottom: 20px;
+}
+
+.video {
     padding-bottom: 100px;
 }
 
+.video-player {
+    border: 1px solid slategray;
+    border-radius: 20px;
+}
