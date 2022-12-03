@@ -5,7 +5,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
 exports.getUsers = async (req, res) => {
-    await User.find((error, data) => {
+    User.find((error, data) => {
         if (error) {
             return next("Unable to retrieve");
         } else {

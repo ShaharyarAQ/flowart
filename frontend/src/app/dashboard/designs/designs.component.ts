@@ -8,11 +8,17 @@ import { ApiService } from 'src/services/api.service';
 })
 export class DesignsComponent implements OnInit {
 
+  allDesigns:Array<any> =[];
+
+
+
   constructor(private apiService: ApiService) { }
 
   async ngOnInit() {
-    const designs = await this.apiService.getAllDesigns();
+    const designs: any = await this.apiService.getAllDesigns();
     console.log(designs);
+    this.allDesigns = designs;
+    
   }
 
 }

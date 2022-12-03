@@ -1,2 +1,22 @@
 <app-dashboard-navbar></app-dashboard-navbar>
-<p>My Designs</p>
+<div class="container">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Design Name</th>
+                <th>Design ID</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let design of allDesigns; let i = index">
+                <td>{{i+1}}</td>
+                <td>{{design.name}}</td>
+                <td>{{design.designId}}</td>
+                <td>{{design.createtAt}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>

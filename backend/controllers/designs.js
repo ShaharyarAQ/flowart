@@ -12,9 +12,9 @@ exports.createDesign = (req, res) => {
 }
 
 exports.getAllDesigns = async (req, res) => {
-    await Design.find({ userId: req.userId }, (error, data) => {
+    Design.find({ userId: req.userId }, (error, data) => {
         if (error) {
-            res.status(200).json({}); 
+            res.status(200).json([]);
         } else {
             if (data.length > 0) {
                 const map = data.map(design => {
@@ -26,7 +26,16 @@ exports.getAllDesigns = async (req, res) => {
                 });
                 res.status(200).json(map);
             }
-            res.status(200).json({});   
+            res.status(200).json({});
         }
     });
+}
+
+exports.deleteDesign = async (req, res) => {
+    const designId = req.body.designId;
+    Design.remove({ designId }).then(res => {
+        res.status(200).json({ message: 'Design Deleted' });
+    }).catch(res => {
+        res.status(401).json({ message: 'Unable to delete' })
+    })
 }
