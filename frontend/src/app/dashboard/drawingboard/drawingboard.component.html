@@ -1,12 +1,16 @@
 <div class="container">
     <div class="row">
-        <div class="col-md-12 text-right">
-            <p>{{designName}}</p>
-            <button (click)="save()">Save </button>
-            <button (click)="export()">Export </button>
-            <input type="file" (change)="import($event)" />
-
+        <div class="col-md-7">
+            <p class="filename">{{designName}}</p>
         </div>
+        <div class="col-md-3">
+            <input class="form-control import-button" type="file" (change)="import($event)" />
+        </div>
+        <div class="col-md-2">
+            <button class="btn-sm btn btn-success" (click)="save()">Save </button> &nbsp;
+            <button class="btn-sm btn btn-primary" (click)="export()">Export to file</button>
+        </div>
+        <hr>
     </div>
 
     <div>

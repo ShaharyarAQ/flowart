@@ -30,7 +30,7 @@ export class DesignsComponent implements OnInit {
   async newDesign() {
     const design: any = await this.apiService.saveDesign({
       xml: defaultDiagram,
-      name: `design_${new Date()}`,
+      name: `design_${new Date().toLocaleString()}`,
     });
     if(design){
       this.snackBar.open("Design created successfully")
