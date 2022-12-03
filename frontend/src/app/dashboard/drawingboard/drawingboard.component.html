@@ -1,14 +1,15 @@
 <div class="container">
     <div class="row">
-        <div class="col-md-7">
+        <div class="col-md-5">
             <p class="filename">{{designName}}</p>
         </div>
         <div class="col-md-3">
             <input class="form-control import-button" type="file" (change)="import($event)" />
         </div>
-        <div class="col-md-2">
+        <div class="col-md-4">
             <button class="btn-sm btn btn-success" (click)="save()">Save </button> &nbsp;
-            <button class="btn-sm btn btn-primary" (click)="export()">Export to file</button>
+            <button class="btn-sm btn btn-primary" (click)="export()">Export to file</button> &nbsp;
+            <button class="btn-sm btn btn-primary" (click)="exportAsSvg()">Export as SVG</button>
         </div>
         <hr>
     </div>

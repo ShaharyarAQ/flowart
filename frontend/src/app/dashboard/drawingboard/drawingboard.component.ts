@@ -58,12 +58,12 @@ export class DrawingboardComponent implements OnInit, AfterContentInit, OnDestro
 
   public async save() {
     const designData = await this.bpmnJS.saveXML().then((e: any) => e);
-    const data:any = await this.apiService.updateDesign({
+    const data: any = await this.apiService.updateDesign({
       xml: designData.xml,
       name: this.designName,
       designId: this.designId,
     })
-    if(data.status === "Updated"){
+    if (data.status === "Updated") {
       this.snackBar.open("Design saved");
     } else {
       this.snackBar.open("Unable to save design")
@@ -78,6 +78,15 @@ export class DrawingboardComponent implements OnInit, AfterContentInit, OnDestro
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `${new Date().toISOString()}.json`;
+    a.click();
+  }
+
+  public async exportAsSvg() {
+    const svg = await this.bpmnJS.saveSVG().then((e: any) => e);
+    const blob = new Blob([svg.svg], { type: 'image/svg' });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${new Date().toISOString()}.svg`;
     a.click();
   }
 
