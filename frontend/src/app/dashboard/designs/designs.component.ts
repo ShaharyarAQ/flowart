@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ApiService } from 'src/services/api.service';
 
 @Component({
   selector: 'app-designs',
@@ -7,9 +8,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class DesignsComponent implements OnInit {
 
-  constructor() { }
+  constructor(private apiService: ApiService) { }
 
-  ngOnInit(): void {
+  async ngOnInit() {
+    const designs = await this.apiService.getAllDesigns();
+    console.log(designs);
   }
 
 }

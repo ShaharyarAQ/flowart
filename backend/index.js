@@ -39,6 +39,7 @@ app.post('/deleteUser', users.deleteUser);
 
 // Routes - Designs
 app.post('/createDesign', validateSession, designs.createDesign);
+app.get('/getAllDesigns', validateSession, designs.getAllDesigns)
 
 // Start server
 app.listen(port, () => {

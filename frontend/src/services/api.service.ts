@@ -18,7 +18,13 @@ export class ApiService {
 
   async saveDesign(data: any) {
     const token: any = localStorage.getItem('token');
-    const headers = new HttpHeaders().set('token', token).set('Access-Control-Allow-Origin', '*');
+    const headers = new HttpHeaders().set('token', token);
     return this.http.post(`${environment.apiUrl}/createDesign`, data, { headers }).toPromise();
+  }
+
+  async getAllDesigns() {
+    const token: any = localStorage.getItem('token');
+    const headers = new HttpHeaders().set('token', token);
+    return this.http.get(`${environment.apiUrl}/getAllDesigns`, { headers }).toPromise();
   }
 }
