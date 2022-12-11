@@ -33,10 +33,10 @@ app.use((req, res, next) => {
 });
 
 // Routes - Users
-app.get('/getUsers', users.getUsers )
+app.get('/getUsers', validateSession, users.getUsers )
 app.post('/createUser', users.createUser);
 app.post('/loginUser', users.loginUser);
-app.post('/deleteUser', users.deleteUser);
+app.post('/deleteUser', validateSession, users.deleteUser);
 
 // Routes - Designs
 app.get('/getAllDesigns', validateSession, designs.getAllDesigns);

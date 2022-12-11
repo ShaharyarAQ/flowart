@@ -5,7 +5,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
 exports.getUsers = async (req, res) => {
-    User.find((error, data) => {
+    User.find({_id: {$nin: [req.userId]}}, (error, data) => {
         if (error) {
             return next("Unable to retrieve");
         } else {
@@ -78,7 +78,8 @@ exports.loginUser = async (req, res, next) => {
                 token: token, 
                 userId: loadedUser._id, 
                 username: loadedUser.username,
-                email: loadedUser.email
+                email: loadedUser.email,
+                isAdmin: loadedUser.isAdmin
             })
         })
         .catch(err => {

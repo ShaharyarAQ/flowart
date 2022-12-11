@@ -17,7 +17,9 @@ export class ApiService {
   }
 
   async getAllUsers() {
-    return this.http.get(`${environment.apiUrl}/getUsers`).toPromise();
+    const token: any = localStorage.getItem('token');
+    const headers = new HttpHeaders().set('token', token);
+    return this.http.get(`${environment.apiUrl}/getUsers`, { headers }).toPromise();
   }
 
   async saveDesign(data: any) {
@@ -44,13 +46,13 @@ export class ApiService {
     return this.http.post(`${environment.apiUrl}/getDesign`, data, { headers }).toPromise();
   }
 
-  async updateDesign(data: any){
+  async updateDesign(data: any) {
     const token: any = localStorage.getItem('token');
     const headers = new HttpHeaders().set('token', token);
     return this.http.post(`${environment.apiUrl}/updateDesign`, data, { headers }).toPromise();
   }
 
-  async sendQuery(data: any){
+  async sendQuery(data: any) {
     return this.http.post(`${environment.apiUrl}/sendQuery`, data).toPromise();
   }
 }

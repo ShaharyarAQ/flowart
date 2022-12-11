@@ -16,26 +16,20 @@ export class LoginformComponent {
     private apiService: ApiService) { }
 
   async onSubmit(form: any) {
-    if (form.value.username === 'admin') {
-      if (form.value.password === 'admin123') {
-        this.snackBar.open('Logged In Successfully');
+    const response: any = await this.apiService.login(form.value);
+    if (response.token) {
+      localStorage.setItem("token", response.token);
+      localStorage.setItem("userId", response.userId);
+      this.snackBar.open('Logged In Successfully');
+      if (response.isAdmin === true) {
+        localStorage.setItem("username", `Admin - ${response.username}`);
         this.router.navigate(['/admin']);
-      }
-      else {
-        this.snackBar.open('Wrong Password');
-      }
-    }
-    else {
-      const response: any = await this.apiService.login(form.value);
-      if (response.token) {
-        localStorage.setItem("token", response.token);
-        localStorage.setItem("username", response.username);
-        localStorage.setItem("userId", response.userId);
-        this.snackBar.open('Logged In Successfully');
-        this.router.navigate(['/designs']);
       } else {
-        localStorage.clear();
+        localStorage.setItem("username", response.username);
+        this.router.navigate(['/designs']);
       }
+    } else {
+      localStorage.clear();
     }
   }
 }
