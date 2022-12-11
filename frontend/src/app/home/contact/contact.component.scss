@@ -1,0 +1,47 @@
+.heading{
+    text-align: center;
+    font-size: 40px;
+    font-family: Georgia, serif;
+    color: #0a53be;
+}
+
+.button{
+    text-align: center;
+}
+
+.btn-primary{
+    width: 40%;
+    background: transparent;
+    color: #0a53be;
+}
+
+p{
+    font-family: Georgia, serif;
+    color: #0a53be;
+    font-size: large;
+
+}
+
+hr{
+    width: 80%;
+}
+
+ul{
+    list-style: none;
+}
+
+ul li{
+    color: #154360;
+    margin-right: 35px;
+    float: left;
+}
+
+input.ng-invalid.ng-touched{
+    border: 1px solid red;
+}
+
+span {
+    display: table;
+    margin: 0 auto;
+    font-family: Georgia, serif;
+}

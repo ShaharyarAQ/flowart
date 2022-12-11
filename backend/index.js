@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
 const users = require('./controllers/users');
 const designs = require('./controllers/designs');
+const queries = require('./controllers/queries');
 const { validateSession } = require('./middlewares/session');
 const app = express();
 const port = 3000;
@@ -43,6 +44,9 @@ app.post('/createDesign', validateSession, designs.createDesign);
 app.post('/deleteDesign', validateSession, designs.deleteDesign);
 app.post('/getDesign', validateSession, designs.getDesign);
 app.post('/updateDesign', validateSession, designs.updateDesign);
+
+// Routes - Queries
+app.post('/sendQuery',queries.sendQuery);
 
 
 // Start server

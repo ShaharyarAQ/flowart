@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { HttpClient, } from '@angular/common/http';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ApiService } from 'src/services/api.service';
 
@@ -12,7 +11,6 @@ import { ApiService } from 'src/services/api.service';
 export class LoginformComponent {
 
   constructor(
-    private http: HttpClient,
     private router: Router,
     private snackBar: MatSnackBar,
     private apiService: ApiService) { }
@@ -20,8 +18,6 @@ export class LoginformComponent {
   async onSubmit(form: any) {
     if (form.value.username === 'admin') {
       if (form.value.password === 'admin123') {
-        localStorage.setItem("username", 'Admin');
-        localStorage.setItem("userID", '6389185390b9217ebb22114e');
         this.snackBar.open('Logged In Successfully');
         this.router.navigate(['/admin']);
       }

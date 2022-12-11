@@ -19,17 +19,18 @@ import { DrawingboardComponent } from './dashboard/drawingboard/drawingboard.com
 import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
 import { AdminNavbarComponent } from './admin-dashboard/admin-navbar/admin-navbar.component';
 import { AddComponent } from './admin-dashboard/add/add.component';
-import { RemoveComponent } from './admin-dashboard/remove/remove.component';
 import { DesignsComponent } from './dashboard/designs/designs.component';
 import { AdminSettingsComponent } from './admin-dashboard/admin-settings/admin-settings.component';
 import { UserSettingsComponent } from './dashboard/user-settings/user-settings.component';
 import { ApiService } from 'src/services/api.service';
+import { ContactComponent } from './home/contact/contact.component';
 
 
 const appRoutes: Routes = [
   { path: '', redirectTo: 'homepage', pathMatch: 'full' },
   { path: 'homepage', component: HomeComponent },
   { path: 'about', component: AboutComponent },
+  { path: 'contact', component: ContactComponent },
   { path: 'login', component: LoginformComponent },
   { path: 'signup', component: SignupformComponent },
 
@@ -58,10 +59,10 @@ const appRoutes: Routes = [
     AdminDashboardComponent,
     AdminNavbarComponent,
     AddComponent,
-    RemoveComponent,
     DesignsComponent,
     AdminSettingsComponent,
     UserSettingsComponent,
+    ContactComponent,
   ],
   imports: [
     BrowserModule,
