@@ -28,8 +28,11 @@ export class LoginformComponent {
         localStorage.setItem("username", response.username);
         this.router.navigate(['/designs']);
       }
-    } else {
+    }
+     else {
+      this.snackBar.open('Wrong Credentials');
       localStorage.clear();
     }
   }
 }
+

@@ -22,6 +22,12 @@ export class ApiService {
     return this.http.get(`${environment.apiUrl}/getUsers`, { headers }).toPromise();
   }
 
+  async deleteUser(data: any){
+    const token: any = localStorage.getItem('token');
+    const headers = new HttpHeaders().set('token', token);
+    return this.http.post(`${environment.apiUrl}/deleteUser`, data, { headers }).toPromise();
+  }
+
   async saveDesign(data: any) {
     const token: any = localStorage.getItem('token');
     const headers = new HttpHeaders().set('token', token);

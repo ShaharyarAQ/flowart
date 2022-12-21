@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {MatDialog} from '@angular/material/dialog';
-import { AddComponent } from '../add/add.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 import { AdminSettingsComponent } from '../admin-settings/admin-settings.component';
 
 @Component({
@@ -10,13 +11,23 @@ import { AdminSettingsComponent } from '../admin-settings/admin-settings.compone
 })
 export class AdminNavbarComponent implements OnInit {
 
-  constructor(private matDialog: MatDialog) { }
+  username: string = '';
 
-  ngOnInit(): void {}
+  constructor(private matDialog: MatDialog, private snackBar: MatSnackBar, private router: Router) { }
+
+  ngOnInit(): void {
+    this.username = localStorage.getItem("username") || '';
+  }
 
   onClickSettings(){
     this.matDialog.open(AdminSettingsComponent);
 
+  }
+
+  logout() {
+    localStorage.clear();
+    this.snackBar.open('Logged Out');
+    this.router.navigate(['/login']);
   }
 
 }

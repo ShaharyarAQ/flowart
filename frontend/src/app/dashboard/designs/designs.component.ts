@@ -33,7 +33,7 @@ export class DesignsComponent implements OnInit {
       name: `design_${new Date().toLocaleString()}`,
     });
     if(design){
-      this.snackBar.open("Design created successfully")
+      this.snackBar.open("New Design Created")
       this.router.navigate(
         ['/dashboard'],
         { queryParams: { designId: design._id } }

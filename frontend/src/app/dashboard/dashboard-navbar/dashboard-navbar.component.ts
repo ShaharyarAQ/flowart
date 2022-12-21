@@ -16,9 +16,9 @@ export class DashboardNavbarComponent implements OnInit {
     this.username = localStorage.getItem("username") || '';
   }
 
-  signout() {
+  logout() {
     localStorage.clear();
-    this.snackBar.open('Logged out successfully');
+    this.snackBar.open('Logged Out');
     this.router.navigate(['/login']);
   }
 

@@ -45,7 +45,7 @@ exports.loginUser = async (req, res, next) => {
     User.findOne({ email })
         .then(user => {
             if (!user) {
-                console.log('Then Block, User does not exist');
+                console.log('User does not exist');
                 // res.status(401).json({message:'User does not exist'});
                 const error = new Error('A user with this email could not be found');
                 error.statusCode = 401;
@@ -83,23 +83,16 @@ exports.loginUser = async (req, res, next) => {
             })
         })
         .catch(err => {
-            res.status(401).json({ message: 'Wrong Credentials' })
+            res.status(200).json({ message: 'Wrong Credentials' })
         });
 };
 
 
-exports.deleteUser = (req, res, next) => {
-    const email = req.body.email;
-    User.findOne({ email })
-        .then(user => {
-            if (!user) {
-                res.status(401).json({ message: 'User does not exist' });
-            }
-            User.remove({ email }).then(res => {
-                res.status(200).json({ message: 'User Deleted' });
-            }).catch(res => {
-                res.status(401).json({ message: 'Unable to delete' })
-            })
-
-        })
+exports.deleteUser = (req, res) => {
+    User.deleteOne({ _id: req.body.userId }).then((error, data) => {
+        if (error) {
+            return res.status(200).json({ message: 'User delete error' });
+        }
+        return res.status(200).json({ message: 'User Deleted' });
+    })
 }

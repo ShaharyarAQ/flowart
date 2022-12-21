@@ -32,12 +32,20 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   createNewUser(){
-    this.matDialog.open(AddComponent);
+    this.matDialog.open(AddComponent).afterClosed().subscribe((data)=>{
+      if(data){
+      this.snackBar.open("User Created");
+      this.getAllUsers();
+      console.log(data);
+      }
+    });
   }
 
-//   deleteDesign(){
-//     this.http.post('http://localhost:3000/deleteUser', form.value).subscribe((res: any) => {
-//       console.log(res);
-//   }
-// }
+  async deleteUser(userId: String) {
+    await this.apiService.deleteUser({ userId });
+    this.getAllUsers();
+    this.snackBar.open("User deleted successfully");
+  }
+
+
 }
