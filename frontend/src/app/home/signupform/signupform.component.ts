@@ -17,9 +17,16 @@ export class SignupformComponent {
   ) { }
 
   async onSubmit(form: any) {
-    const data = await this.apiService.signup(form.value);
-    // TODO: error handling
-    this.snackBar.open('Account Created');
-    this.router.navigate(["login"]);
+    const data: any = await this.apiService.signup(form.value);
+    console.log(data.message);
+    if(data.message ==='Exists')
+    {
+      this.snackBar.open('Account already exists');
+    }
+    else {
+      this.snackBar.open('Account Created');
+      this.router.navigate(["login"]);
+      
+    }
   }
 }

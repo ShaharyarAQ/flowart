@@ -44,7 +44,7 @@ export class AdminDashboardComponent implements OnInit {
   async deleteUser(userId: String) {
     await this.apiService.deleteUser({ userId });
     this.getAllUsers();
-    this.snackBar.open("User deleted successfully");
+    this.snackBar.open("User deleted");
   }
 
 

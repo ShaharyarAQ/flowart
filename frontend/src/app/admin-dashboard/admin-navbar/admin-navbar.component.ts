@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {MatDialog} from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
-import { AdminSettingsComponent } from '../admin-settings/admin-settings.component';
+
 
 @Component({
   selector: 'app-admin-navbar',
@@ -19,10 +19,6 @@ export class AdminNavbarComponent implements OnInit {
     this.username = localStorage.getItem("username") || '';
   }
 
-  onClickSettings(){
-    this.matDialog.open(AdminSettingsComponent);
-
-  }
 
   logout() {
     localStorage.clear();

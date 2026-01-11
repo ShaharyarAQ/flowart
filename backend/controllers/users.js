@@ -14,10 +14,16 @@ exports.getUsers = async (req, res) => {
     });
 }
 
-exports.createUser = (req, res, next) => {
+exports.createUser = async (req, res, next) => {
     const username = req.body.username;
     const email = req.body.email;
     const password = req.body.password;
+    const userExists = await User.findOne({ email })
+       
+    if(userExists){
+    console.log('Account already exists');
+    return res.status(200).json({ message: 'Exists' });
+    }
     bcrypt
         .hash(password, 12)
         .then(hashedpassword => {
@@ -32,7 +38,7 @@ exports.createUser = (req, res, next) => {
             res.status(201).json({ message: 'User created' });
         })
         .catch(err => {
-            console.log(err);
+            res.status(201).json({ message: 'User Exists' });
         });
 };
 
@@ -46,7 +52,6 @@ exports.loginUser = async (req, res, next) => {
         .then(user => {
             if (!user) {
                 console.log('User does not exist');
-                // res.status(401).json({message:'User does not exist'});
                 const error = new Error('A user with this email could not be found');
                 error.statusCode = 401;
                 throw error;
